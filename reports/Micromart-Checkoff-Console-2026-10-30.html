@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Micromart Check-off on the Lending Console</title>
+<style>
+  :root { --ink:#1d1b1a; --muted:#5b5652; --line:#e4dfda; --brand:#c22f2f; --gold:#b8890f; --soft:#fbf3f2; }
+  @page { size: A4; margin: 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.45; margin: 0; background: #fff; }
+  h1 { font-size: 21pt; margin: 0 0 2mm; letter-spacing: -0.01em; }
+  h2 { font-size: 13pt; margin: 7mm 0 2mm; color: var(--brand); border-bottom: 1.5px solid var(--line); padding-bottom: 1mm; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; }
+  p { margin: 1.4mm 0; }
+  .sub { color: var(--muted); font-size: 10.5pt; }
+  .meta { color: var(--muted); font-size: 9pt; margin-top: 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9.4pt; }
+  th, td { text-align: left; padding: 1.6mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 8.6pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .box { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 4mm; margin: 2.5mm 0; }
+  .warn { border-color: #f0c9c5; background: var(--soft); }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0.4mm 1.8mm; border-radius: 1.5mm; background: #eee; color: #444; }
+  .ok { background: #e3f4ea; color: #1d6b3d; }
+  .no { background: #fbe4e1; color: #9b2620; }
+  ol, ul { margin: 1mm 0 1mm 5mm; padding-left: 3mm; }
+  li { margin: 0.8mm 0; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f1ee; padding: 0 1mm; border-radius: 1mm; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 2mm 0; }
+  .kpi { border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.2mm 3mm; }
+  .kpi b { display: block; font-size: 13pt; }
+  .kpi span { font-size: 8.4pt; color: var(--muted); }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Micromart Check-off on the Lending Console</h1>
+<p class="sub">What went live on 30 Oct 2026 for entity 3003 "Micromart Check off", what the book itself showed, and the walkthrough for the Micromart demo.</p>
+<p class="meta">Read live from Micromart's ServiceSuite (Serviceconnect, entity 3003) on 30 Oct 2026. Every figure below is theirs, not modelled.</p>
+
+<h2>1 · The third book</h2>
+<p>The book switch at the top of the Lending Console now reads <b>SME · Fintech · Check-off</b> for Micromart only. Check-off wears its own red (the entity's colour in ServiceSuite) and switches the whole console to entity 3003: dashboards, borrowers, loans, products, disbursements, suspended payments, staff and branches, and where new loans are booked. Fintech stays the default book; nobody lands in Check-off until they press it.</p>
+<p>Every existing module was read against 3003 and answers. The Overview agrees with ServiceSuite's own check-off dashboard: 2,586 customers, 657 active loans, PQS 95.8%, PAR 4.2%, 3,163 NPL loans.</p>
+
+<h2>2 · New in the Check-off book</h2>
+<table>
+  <tr><th style="width:24%">Screen</th><th>What it does</th></tr>
+  <tr><td><b>Check-off → Employers</b></td><td>The book grouped by employer: borrowers, running loans, <b>what each payroll should deduct this month</b>, outstanding, matured-unpaid, this month's disbursements. Spellings of one employer are merged ("Uasin Gishu County" and "Uasin-Gishu County"). Borrowers with no employer are counted at the top.</td></tr>
+  <tr><td><b>One employer</b></td><td>The monthly <b>deduction schedule</b> (payroll no., ID, station, instalment, last deduction month), downloadable as CSV for the employer's payroll office. Loans past their last deduction are listed apart as recoveries. Staff with no running loan are listed as prospects, each one click from a payslip assessment.</td></tr>
+  <tr><td><b>Payslip Calculator</b></td><td>Type the payslip as printed. PAYE, NSSF, SHIF and the housing levy are checked against the statute (Oct 2026), and a line the statute cannot produce is flagged. The one-third rule (of basic or of gross) gives the room for a new deduction. The tool shows the largest loan on all 37 live products, priced exactly as Micromart books it. "Start the application" carries the assessment to the counter.</td></tr>
+  <tr><td><b>Remittances</b></td><td>Drop in an employer's remittance file (.xlsx or .csv, any column names). Each line is matched by loan id, payroll no., ID or phone, and spread over the borrower's running loans. You see the shortfall against what the employer should have deducted, and the running loans the employer left out. Out comes <b>ServiceSuite's own check-off upload file</b> (LoanId, TransAmount, Narration, ValueDate). Each reference is unique per loan per month, so a re-upload posts once.</td></tr>
+  <tr><td><b>Loans list</b></td><td>An Employer column and an employer filter; each employer links to its deduction schedule.</td></tr>
+  <tr><td><b>Loan profile → Check-off options</b></td><td><b>Early settlement</b>, <b>top-up</b> and <b>buy-off</b>, each priced from the loan's schedule the way Micromart's procedures settle it. Early settlement and top-up file quotes into Micromart's own approval workflow (1013). The buy-off gives a dated, printable letter.</td></tr>
+  <tr><td><b>Customer 360 → Employment</b></td><td>Employer, payroll number and station, plus every profile form ServiceSuite holds for the borrower (employment, next of kin, bank).</td></tr>
+  <tr><td><b>Apply for a Borrower</b></td><td>In Check-off the statement step becomes <b>Payslip &amp; employer</b>. The application is refused unless the monthly deduction Micromart will book fits the payslip. The payslip, the exact price and the employer are stored on the application. Finance then books it into 3003, where it enters Check Off Approval (Team Leader → Processor → Risk).</td></tr>
+</table>
+
+<h2>3 · What the book showed</h2>
+<div class="grid">
+  <div class="kpi"><b>KES 5.98M</b><span>should be deducted this month on 3,294 running loans</span></div>
+  <div class="kpi"><b>63</b><span>employers · TSC alone 740 borrowers, KES 1.71M a month</span></div>
+  <div class="kpi"><b>KES 35.4M</b><span>on 526 loans past their last deduction date</span></div>
+  <div class="kpi"><b>1,073</b><span>borrowers with no employer recorded · KES 182M on their 1,242 running loans</span></div>
+</div>
+
+<div class="box warn">
+  <h3>No employer remittance has reached ServiceSuite since 25 March 2025</h3>
+  <p>The check-off ledger holds 567 "Loan Repayment" lines (KES 25.1M), the last on 25 Mar 2025, against 3,802 disbursements (KES 125.7M). In 2026 the only entries are 892 disbursements. The posting road works: ServiceSuite's upload (template "Check off micromart") → <code>ManuallyUploadedTxns</code> → <code>sp_ExecuteUploadedCheckoffs</code> → <code>Transactions.dbo.Payments</code>, and all 567 earlier lines were posted through it. It has simply not been fed for 19 months. This is why ServiceSuite's check-off dashboard shows 0% collected and 71% of the book as "Loss". The Remittances screen exists to close exactly this gap.</p>
+</div>
+
+<div class="box warn">
+  <h3>The early-settlement discount would be applied two or three times</h3>
+  <p><code>sp_EarlySettlement</code>, which runs at the last approval, discounts future interest by every <code>EarlySettlementDiscounts</code> row on the entity whose principal band holds the loan. It ignores ActiveStatus and the tenor in the row's name. 3003 has three overlapping rows (78%, 75%, 78%). A loan up to KES 100,000 would be discounted 231% of its future interest, and a larger one 153%. Loan 301058 (96 months, balance KES 360,800) would be discounted KES 478,632 against a correct KES 161,616. The console quotes the intended figure and shows this warning on every settlement. The fix (one row in the band) is in <code>sql/micromart/2026-10-30-checkoff-loan-actions-3003.sql</code>, section 2, and is Micromart's call.</p>
+</div>
+
+<div class="box">
+  <h3>Restructure, waiver, penalty and write-off are not set up for 3003</h3>
+  <p>3003 has settings for top-up and early settlement (workflow 1013) and none for restructure or managed loans. The console shows those actions as "Not set up by the lender" rather than filing a request no approver would see. Section 1 of the same SQL file adds them on workflow 1013, with the KES 10,000 restructure fee from Micromart's own letter of offer. <b>Not run.</b></p>
+</div>
+
+<h2 class="page-break">4 · Before the demo</h2>
+<ol>
+  <li><b>Bring in the Check-off shelf on production (one click).</b> Switch to Check-off, open the Payslip Calculator, choose any loan and press <b>Bring in the Check-off shelf</b> (or Products → "Bring in the shelf"). This mirrors the 37 products and creates the "Check-off Loans" workflow (Risk → Finance, books into Micromart). The production database is not reachable from the workstation (<code>.228:5433</code> times out), so this cannot be done ahead from here.</li>
+  <li><b>Decide on the SQL file</b> if restructure and write-off must be shown working on a live loan. Without it they show the "Not set up" reason, which is still the honest answer.</li>
+  <li><b>Check the demo account's role</b> holds <code>loans.manage</code> to file quotes and <code>repayments.view</code> for Remittances.</li>
+</ol>
+
+<h2>5 · Walkthrough (about 15 minutes)</h2>
+<ol>
+  <li><b>The switch.</b> Press Check-off. The console turns red and the Overview shows ServiceSuite's own check-off figures.</li>
+  <li><b>Employers.</b> "Should deduct this month: KES 5.98M." Open Teachers Service Commission: 1,143 running loans, KES 1.71M a month. Download the deduction schedule. Point at the 1,073 borrowers with no employer.</li>
+  <li><b>Remittances.</b> Drop in an employer file (the downloaded schedule works as a stand-in). Show matched, short and left-out lines, then download the ServiceSuite upload file. Tell them: "Nothing you have remitted since March 2025 is in ServiceSuite. This is the file that puts it back."</li>
+  <li><b>Payslip Calculator.</b> Basic 48,000, allowances 22,000, SACCO 9,000. The statute fills PAYE (11,231), NSSF (4,200), SHIF (1,925) and the levy (1,050). One-third of basic leaves room for KES 26,594 a month, about KES 167,500 on 12 months or KES 319,500 on 36 months. Type a wrong PAYE to show the flag.</li>
+  <li><b>Application.</b> Start the application from the calculator, pick a check-off customer, and the Payslip &amp; employer step shows their employer from ServiceSuite. Raise the amount past the room and the counter refuses with the exact monthly figure.</li>
+  <li><b>A live loan.</b> Loans → filter by employer → open a loan → Check-off options. Early settlement (with the 231% warning), top-up (price a new loan, see the payoff, the cash to the customer and the payslip change, and Micromart's LoanValidation pass), buy-off letter (print).</li>
+  <li><b>Customer 360 → Employment.</b> All of ServiceSuite's profile forms on one screen.</li>
+</ol>
+
+<h2>6 · What writes to Micromart, and what does not</h2>
+<table>
+  <tr><th>Action</th><th>Writes?</th><th>How</th></tr>
+  <tr><td>Employers, schedules, payslip, remittance match, buy-off letter</td><td><span class="tag ok">reads only</span></td><td>Live reads; the upload file is produced, never posted.</td></tr>
+  <tr><td>File early-settlement quote</td><td><span class="tag no">writes</span></td><td><code>sp_NewEarlySettlement</code> → quote at Team Leader (workflow 1013). Nothing moves until their last approver finalizes it.</td></tr>
+  <tr><td>File top-up quote</td><td><span class="tag no">writes</span></td><td><code>sp_NewTopUp</code> → quote at Team Leader. Pre-checked with <code>dbo.LoanValidation</code>, because at finalize their procedure clears the old loans before it validates the new one.</td></tr>
+  <tr><td>Check-off application finalized at Finance</td><td><span class="tag no">writes</span></td><td><code>sp_InsertLoan</code> into 3003, as for SME and Fintech. It then follows Micromart's own approval and payout.</td></tr>
+</table>
+<p class="meta">No quote or loan was filed on Micromart's book while building or testing this. Code: connected-suite, <code>lib/lms/checkoff*.ts</code>, <code>components/checkoff/</code>, <code>app/console/checkoff/</code>.</p>
+
+</body>
+</html>
