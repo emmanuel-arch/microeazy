@@ -25,7 +25,7 @@
       "id": "connected-suite",
       "name": "The Connected Suite",
       "short": "Suite",
-      "purpose": "The lender realm. Lending console, customer portal, analytics studio, PeopleHub, Ledgerly and ConnectDesk — six front doors, one BirgenAI ID.",
+      "purpose": "The lender realm. Lending console, customer portal, analytics studio, PeopleHub, Ledgerly and ConnectDesk — six front doors, one Site ID.",
       "path": "connected-suite",
       "repo": "https://github.com/emmanuel-arch/BirgenAI_LMS",
       "branch": "main",

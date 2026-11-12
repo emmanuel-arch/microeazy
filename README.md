@@ -22,7 +22,7 @@ npm run dev           # run everything, one prefixed log
 
 | System | What it is | Local | Repo |
 |---|---|---|---|
-| **The Connected Suite** | The lender realm. Lending console, customer portal, analytics studio, PeopleHub, Ledgerly and ConnectDesk — six front doors, one BirgenAI ID. | `:3000` | `BirgenAI_LMS` |
+| **The Connected Suite** | The lender realm. Lending console, customer portal, analytics studio, PeopleHub, Ledgerly and ConnectDesk — six front doors, one Site ID. | `:3000` | `BirgenAI_LMS` |
 | **The Interchange** | A federated data exchange. Members query each other in real time through a consent-gated broker; nothing is pooled, and identity is destroyed at the edge. | `:3341` | `Interchange` |
 | **Micro Eazy** | The borrower realm. One installable PWA: verify once, apply, track, repay. | `:5173` | `micro-eazy-pwa` |
 | **PBX Authentication** | Call-centre telephony worker behind ConnectDesk's softphone. A .NET Worker Service — no port, no browser surface. | — | `skegode/PBXAuthentication` *(upstream)* |
@@ -63,7 +63,7 @@ reproduce a working estate.
 
 `BirgenAI_LMS` is checked out as **`connected-suite`**, because that is what the system
 calls itself in its own code — `src/lib/suite/apps.ts` opens with *"THE CONNECTED SUITE —
-BirgenAI ID"*, and the Interchange's sign-in screen already footers with *"Single Sign-On
+Site ID"*, and the Interchange's sign-in screen already footers with *"Single Sign-On
 · The Connected Suite"*.
 
 **The remote is unchanged and Vercel is unaffected.** Vercel builds from the GitHub
