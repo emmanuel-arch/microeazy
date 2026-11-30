@@ -22,3 +22,6 @@
 	path = ATusersUssdApI
 	url = https://github.com/skegode/ATusersUssdApI
 	branch = master
+[submodule "ro-app"]
+	path = ro-app
+	url = https://github.com/TechCrast-Software-Solutions-LTD/RO_APP.git
